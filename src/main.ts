@@ -14,8 +14,8 @@ server.use(
 
 function bootstrap() {
   const httpServer = server.listen(process.env.PORT || 8080, async () => {
-    console.log(`http://127.0.0.1:${process.env.PORT || 8080}`);
     server.use(await NocoTable.init({}, httpServer, server));
+    console.log(`http://127.0.0.1:${process.env.PORT || 8080}`);
   });
 }
 bootstrap();
